@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PIE Prototype</title>
+</head>
+
+<script type="module" src="./app.js"></script>
+
+<body>
+    <h1>Find a product for your needs</h1>
+    <p>These are fictional products for testing our engine.</p>
+
+    <form id="needs-form">
+        <p>
+            <label for="goal">What do you want to do?</label>
+            <select id="goal" name="goal">
+                <option value="free floor space">Free floor space</option>
+                <option value="organize equipment">Organize equipment</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="budget">Maximum budget ($)</label>
+            <input
+                id="budget"
+                name="budget"
+                type="number"
+                min="0"
+                step="0.01"
+                value="40"
+                required
+            />
+        </p>
+
+        <p>
+            <label>
+                <input id="allow-drilling" name="allowDrilling" type="checkbox" />
+                Drilling is allowed
+            </label>
+        </p>
+
+        <button type="submit">Find matching products</button>
+    </form>
+
+    <h2>Matching products</h2>
+    <div id="results" aria-live="polite">
+        Choose your requirements, then click the button.
+    </div>
+</body>
+</html>

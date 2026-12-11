@@ -19,12 +19,6 @@ export const products = [
     },
 ];
 
-const userNeeds = {
-    goal: "free floor space",
-    maxBudget: 40,
-    allowDrilling: true,
-};
-
 export function findMatchingProducts(items, needs) {
     const matches = items.filter((item) => {
         const solvesGoal = item.solves.includes(needs.goal);
@@ -42,12 +36,4 @@ export function findMatchingProducts(items, needs) {
         price: item.price,
         reason: `Helps ${needs.goal}, costs $${item.price} within your $${needs.maxBudget} budget, and ${item.requiresDrilling ? "requires drilling, which you allow" : "requires no drilling"}.`,
     }));
-}
-
-const results = findMatchingProducts(products, userNeeds);
-
-if (results.length === 0) {
-    console.log("No products match your current requirements.");
-} else {
-    console.log(results);
 }
